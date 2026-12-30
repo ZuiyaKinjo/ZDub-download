@@ -1,15 +1,25 @@
-ZDub includes these works by other people.
+ZDub includes or fetches these works by other people.
 
-FFmpeg n9.1, LGPL version, as separate programs in the "ffmpeg" folder
-  License: GNU Lesser General Public License, see ffmpeg/LICENSE.txt
+FFmpeg n9.1, LGPL version, as separate programs. ZDub fetches them at its first start
+into %LOCALAPPDATA%\app.zdub.desktop\parts, in the folder that begins with "tools"
+  License: GNU Lesser General Public License, see LICENSE.txt in that folder
   This build: https://github.com/BtbN/FFmpeg-Builds
   Source code: https://ffmpeg.org/download.html
-  You may replace the files in the "ffmpeg" folder with your own build.
+  You may replace the files in that folder with your own build.
 
-UVR-MDX-NET-Inst_HQ_3, the voice remover model, by the Ultimate Vocal Remover team
+UVR-MDX-NET-Inst_HQ_3, the voice remover model, by the Ultimate Vocal Remover team.
+Fetched the first time the voice remover is used
   https://github.com/Anjok07/ultimatevocalremovergui
   https://github.com/TRvlvr/model_repo
   The model repository names no license. UVR asks that its developers are credited.
+
+yt-dlp, a separate program that is fetched from its own makers the first time a
+YouTube link is used
+  License: The Unlicense. Its Windows program also holds parts with other licenses
+  https://github.com/yt-dlp/yt-dlp
+
+quickjs-ng 0.19.0, a separate program that yt-dlp needs, fetched along with it
+  License: MIT, https://github.com/quickjs-ng/quickjs
 
 ONNX Runtime 1.31.0, Copyright (c) Microsoft Corporation
   License: MIT, https://github.com/microsoft/onnxruntime/blob/main/LICENSE
