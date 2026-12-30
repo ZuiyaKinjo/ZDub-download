@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZDub, dub nights with friends</title>
+<meta name="description" content="A Windows app for dub nights. Everyone voices their characters at home, then the room watches the result together">
+<link rel="icon" href="pictures/icon.png">
+<style>
+  @font-face {
+    font-family: Bricolage;
+    src: url(pictures/bricolage.woff2) format('woff2');
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+  }
+
+  :root {
+    --page: #141415;
+    --card: #19191b;
+    --line: rgb(237 237 237 / 8%);
+    --text: #ededed;
+    --text-2: #a1a1a6;
+    --cue: #e8c547;
+    --cue-ink: #1f1b10;
+    --paper: #efe9de;
+    --paper-ink: #1f1b16;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 400 17px/28px Bricolage, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, p { margin: 0; }
+
+  h1, h2, .mark {
+    font-weight: 600;
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  a { color: inherit; text-underline-offset: 4px; }
+
+  :focus-visible { outline: 2px solid var(--cue); outline-offset: 4px; }
+
+  .wide { width: min(1248px, 100% - 48px); margin: 0 auto; }
+
+  .hero {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: min(100vh, 820px);
+    min-height: 600px;
+    background: #0c1c2b url(pictures/scene.webp) 72% 40% / cover;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+  }
+
+  .mark { font-size: 28px; }
+
+  .hero > div {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 24px;
+    padding-bottom: 80px;
+  }
+
+  h1 { max-width: 6em; font-size: clamp(56px, 8vw, 112px); line-height: 0.94; }
+
+  .hero p { max-width: 440px; font-size: 20px; line-height: 30px; }
+
+  .get {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background: var(--cue);
+    color: var(--cue-ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 140ms var(--ease), transform 140ms var(--ease);
+  }
+
+  .get:hover { background: #f0d060; }
+  .get:active { transform: scale(0.98); }
+
+  /* The script as it runs under the picture while you dub. */
+  .band {
+    position: relative;
+    height: 104px;
+    background: var(--paper);
+    color: var(--paper-ink);
+    overflow: hidden;
+  }
+
+  .band p {
+    position: absolute;
+    top: 20px;
+    left: 25%;
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 600;
+    font-stretch: 75%;
+    white-space: nowrap;
+    animation: arrive 1600ms var(--ease) both;
+  }
+
+  .band small { display: block; font-size: 15px; line-height: 20px; font-weight: 500; font-stretch: 100%; }
+  .band p + p { left: calc(25% + 560px); opacity: 0.5; }
+  .band::after { content: ''; position: absolute; inset: 0 auto 0 calc(25% - 8px); width: 4px; background: #e5484d; }
+
+  @keyframes arrive { from { transform: translateX(80vw); } }
+
+  main { display: grid; gap: 128px; padding: 128px 0; }
+
+  section { display: grid; gap: 40px; }
+
+  .words { display: grid; gap: 12px; max-width: 640px; }
+  .words p { color: var(--text-2); }
+
+  h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1; }
+
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+  .pair { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  .pair.other { grid-template-columns: 7fr 5fr; }
+  .pair.other .words { order: 2; }
+
+  .install {
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    padding-top: 64px;
+    border-top: 1px solid var(--line);
+  }
+
+  .install > div:first-child { display: grid; align-content: start; justify-items: start; gap: 24px; }
+
+  dl { display: grid; gap: 24px; margin: 0; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--text-2); }
+
+  footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  footer p + p { margin-top: 8px; }
+
+  @media (max-width: 860px) {
+    .hero { height: 760px; background-position: 86% 100%; background-size: auto 400px; background-repeat: no-repeat; align-items: start; }
+    .hero > div { align-content: start; padding-top: 24px; }
+    .hero p { font-size: 18px; line-height: 28px; }
+    .pair, .pair.other, .install { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .pair.other .words { order: 0; }
+    main { gap: 80px; padding: 80px 0; }
+    .band p { left: 48px; font-size: 28px; }
+    .band p + p { display: none; }
+    .band::after { left: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band p { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="wide">
+    <span class="mark">ZDub</span>
+    <a href="#get">Get ZDub</a>
+  </nav>
+  <div class="wide">
+    <h1>Dub the scene your way</h1>
+    <p>A Windows app for dub nights. Everyone voices their characters at home, then the room watches the result together</p>
+    <a class="get" href="https://github.com/ZuiyaKinjo/ZDub-download/releases/latest">Download for Windows</a>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <p><small>Guard</small>Then why are you holding the key?</p>
+  <p><small>Traveler</small>That is a very good question</p>
+</div>
+
+<main class="wide">
+  <section class="pair">
+    <div class="words">
+      <h2>Pick who you play</h2>
+      <p>Open a room, send your friends the code, and take a character each. Whoever doesn’t have the scene yet gets it straight from the host’s PC</p>
+    </div>
+    <img src="pictures/lobby.webp" width="1920" height="1200" loading="lazy" alt="A room in ZDub where two friends picked their characters">
+  </section>
+
+  <section>
+    <div class="words">
+      <h2>Speak while the words pass the mark</h2>
+      <p>The script runs under the picture, so your lines land on the lips. Then put your voice in a cave, a robot or an old radio, or mix your own with the faders</p>
+    </div>
+    <img src="pictures/studio.webp" width="1920" height="1200" loading="lazy" alt="The recording studio with the scene, the script and the voice effects">
+  </section>
+
+  <section class="pair other">
+    <div class="words">
+      <h2>Watch it at the same moment</h2>
+      <p>Every PC makes its own copy of the finished video. When the host presses play, it plays for everyone</p>
+    </div>
+    <img src="pictures/theater.webp" width="1920" height="1200" loading="lazy" alt="The title card of a finished dub with the names of who voiced whom">
+  </section>
+
+  <section>
+    <div class="words">
+      <h2>Turn any video into a scene</h2>
+      <p>The Pack Maker takes the voices out, finds the spoken lines and leaves you to say who speaks. Captions are up to you</p>
+    </div>
+    <img src="pictures/maker.webp" width="1920" height="1200" loading="lazy" alt="The Pack Maker with a video, two characters and their lines on a timeline">
+  </section>
+
+  <section class="install" id="get">
+    <div>
+      <h2>Get ZDub</h2>
+      <a class="get" href="https://github.com/ZuiyaKinjo/ZDub-download/releases/latest">Download for Windows</a>
+    </div>
+    <dl>
+      <div><dt>What you need</dt><dd>Windows 10 or 11, 64-bit, a microphone, and 300 MB of space plus room for your videos. The download is 136 MB</dd></div>
+      <div><dt>If Windows warns you</dt><dd>The installer isn’t signed, so Windows doesn’t know who made it. The release page lists its SHA-256, so you can check that you have the same file</dd></div>
+      <div><dt>Where your files are</dt><dd>On your PC. Recordings and scenes only travel between the people in a room, encrypted</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Inspired by The Choicer Voicer, and not connected to it</p>
+    <p>Uses FFmpeg, the Ultimate Vocal Remover’s model, ONNX Runtime, iroh and Tauri. <a href="THIRD-PARTY.txt">Licences and credits</a></p>
+  </div>
+</footer>
+</body>
+</html>

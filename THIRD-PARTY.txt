@@ -1,0 +1,30 @@
+ZDub includes these works by other people.
+
+FFmpeg n9.1, LGPL version, as separate programs in the "ffmpeg" folder
+  License: GNU Lesser General Public License, see ffmpeg/LICENSE.txt
+  This build: https://github.com/BtbN/FFmpeg-Builds
+  Source code: https://ffmpeg.org/download.html
+  You may replace the files in the "ffmpeg" folder with your own build.
+
+UVR-MDX-NET-Inst_HQ_3, the voice remover model, by the Ultimate Vocal Remover team
+  https://github.com/Anjok07/ultimatevocalremovergui
+  https://github.com/TRvlvr/model_repo
+  The model repository names no license. UVR asks that its developers are credited.
+
+ONNX Runtime 1.31.0, Copyright (c) Microsoft Corporation
+  License: MIT, https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+DirectML, Copyright (c) Microsoft Corporation
+  License: Microsoft Software License Terms, https://www.nuget.org/packages/Microsoft.AI.DirectML
+
+Microsoft Visual C++ Runtime 14.44, Copyright (c) Microsoft Corporation
+  Redistributed under the Visual Studio 2022 license terms
+
+Bricolage Grotesque and Geist Mono
+  License: SIL Open Font License 1.1
+
+Lucide icons, Copyright (c) Lucide Icons and Contributors
+  License: ISC, https://lucide.dev/license
+
+Tauri, iroh, Svelte and the Rust and JavaScript libraries they need
+  Licenses: MIT, Apache 2.0, BSD, ISC, Zlib, Unicode 3.0, CDLA Permissive 2.0 and MPL 2.0
